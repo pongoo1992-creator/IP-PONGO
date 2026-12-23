@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine Filmsammlung</title>
+<style>
+body {
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+h1 { color: #e50914; }
+input {
+  width: 95%;
+  padding: 14px;
+  font-size: 17px;
+  border-radius: 8px;
+  border: none;
+}
+.film {
+  background: #252525;
+  padding: 18px;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+a {
+  display: inline-block;
+  background: #e50914;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Meine Filmsammlung</h1>
+<input id="suche" placeholder="Film suchen..." oninput="suchen()">
+
+<div id="filme"></div>
+
+<script>
+const liste = [
+  {
+    titel: "Film 1",
+    link: "https://moflix-stream.xyz/watch/1665872"
+  }
+];
+
+function anzeigen(daten) {
+  document.getElementById("filme").innerHTML =
+    daten.map(film => `
+      <div class="film">
+        <h2>${film.titel}</h2>
+        <a href="${film.link}" target="_blank">Film öffnen</a>
+      </div>
+    `).join("");
+}
+
+function suchen() {
+  const text = document.getElementById("suche").value.toLowerCase();
+  anzeigen(liste.filter(f => f.titel.toLowerCase().includes(text)));
+}
+
+anzeigen(liste);
+</script>
+
+</body>
+</html>
